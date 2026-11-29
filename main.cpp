@@ -9,7 +9,13 @@ int main()
 	{
 		BeginDrawing();
 		ClearBackground(SKYBLUE);
-		DrawText("Crazy Bird Challenge", 220, 200, 30, BLACK);
+
+		DrawCircle(150, 225, 20, YELLOW);
+		DrawCircle(157, 218, 5, WHITE);
+		DrawCircle(159, 218, 2, BLACK);
+		DrawTriangle({ 168, 222 }, { 168, 232 },
+			{ 180, 227 }, ORANGE);
+
 		EndDrawing();
 	}
 
