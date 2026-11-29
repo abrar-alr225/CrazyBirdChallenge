@@ -34,6 +34,17 @@ int main()
 		// Ground
 		DrawRectangle(0, 390, 800, 60, ground);
 
+		// Slingshot
+		DrawLineEx(Vector2{ 130, 390 }, Vector2{ 130, 320 }, 12, brown);
+
+		DrawLineEx(Vector2{ 130, 320 }, Vector2{ 105, 285 }, 10, brown);
+
+		DrawLineEx(Vector2{ 130, 320 }, Vector2{ 155, 285 }, 10, brown);
+
+		// Elastic band
+		DrawLine(105, 285, 130, 280, cream);
+		DrawLine(130, 280, 155, 285, cream);
+
 		// Bird
 		DrawCircle(130, 280, 22, pink);
 		DrawCircle(138, 274, 6, WHITE);
