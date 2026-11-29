@@ -5,16 +5,50 @@ int main()
 	InitWindow(800, 450, "Crazy Bird Challenge");
 	SetTargetFPS(60);
 
+	Color navy = { 25, 36, 61, 255 };
+	Color cream = { 247, 231, 206, 255 };
+	Color pink = { 233, 181, 206, 255 };
+	Color brown = { 150, 118, 99, 255 };
+	Color ground = { 48, 61, 86, 255 };
+
 	while (!WindowShouldClose())
 	{
 		BeginDrawing();
-		ClearBackground(SKYBLUE);
 
-		DrawCircle(150, 225, 20, YELLOW);
-		DrawCircle(157, 218, 5, WHITE);
-		DrawCircle(159, 218, 2, BLACK);
-		DrawTriangle({ 168, 222 }, { 168, 232 },
-			{ 180, 227 }, ORANGE);
+		ClearBackground(navy);
+
+		// Moon
+		DrawCircle(680, 90, 35, cream);
+		DrawCircle(695, 78, 32, navy);
+
+		// Stars
+		DrawCircle(60, 70, 2, cream);
+		DrawCircle(150, 120, 3, cream);
+		DrawCircle(240, 60, 2, cream);
+		DrawCircle(320, 150, 2, cream);
+		DrawCircle(420, 85, 3, cream);
+		DrawCircle(530, 130, 2, cream);
+		DrawCircle(590, 50, 2, cream);
+		DrawCircle(750, 170, 3, cream);
+
+		// Ground
+		DrawRectangle(0, 390, 800, 60, ground);
+
+		// Bird
+		DrawCircle(130, 280, 22, pink);
+		DrawCircle(138, 274, 6, WHITE);
+		DrawCircle(140, 274, 3, navy);
+
+		// Beak
+		DrawTriangle(
+			Vector2{ 150, 278 },
+			Vector2{ 150, 290 },
+			Vector2{ 163, 284 },
+			brown
+		);
+
+		// Title
+		DrawText("Crazy Bird Challenge", 20, 20, 22, cream);
 
 		EndDrawing();
 	}
