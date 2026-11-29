@@ -43,6 +43,9 @@ public:
 	float GetRadius() { return radius; }
 	bool IsActive() override { return true; }
 	void Launch(Vector2 v) { velocity = v; }
+	void Boost() {
+		velocity.x *= 1.5f;
+	}
 	void Update(float dt, float gravity) {
 		velocity.y += gravity * dt;
 		position.x += velocity.x * dt;
@@ -185,6 +188,7 @@ private:
 	GameState state, previousState;
 	int score, attempts;
 	float shotTime;
+	bool boostAvailable;
 	void CenterText(const char* text, int y, int size, Color color) {
 		DrawText(text, (800 - MeasureText(text, size)) / 2, y, size, color);
 	}
@@ -209,7 +213,7 @@ private:
 public:
 	Game() :bird(slingshot.GetAnchor(), config.birdRadius) { Reset(); }
 	void Reset() {
-		score = 0; attempts = config.attemptCount; shotTime = 0;
+		score = 0; attempts = config.attemptCount; shotTime = 0; boostAvailable = true;
 		bird.Reset(); slingshot.Reset(); level.Reset();
 		state = TITLE; previousState = AIMING;
 	}
@@ -231,6 +235,10 @@ public:
 			if (slingshot.Update(bird, config)) { attempts--; shotTime = 0; state = FLYING; }
 		}
 		else if (state == FLYING) {
+			if (IsKeyPressed(KEY_SPACE) && boostAvailable) {
+				bird.Boost();
+				boostAvailable = false;
+			}
 			int steps = (int)std::ceil(dt * 240.0f);
 			if (steps < 1) steps = 1;
 			float step = dt / steps;
@@ -256,6 +264,12 @@ public:
 		DrawText(TextFormat("Score: %i", score), 20, 45, 19, cream);
 		DrawText(TextFormat("Attempts: %i", attempts), 275, 45, 19, cream);
 		DrawText(TextFormat("Targets left: %i", level.TargetsLeft()), 545, 45, 19, cream);
+		if (boostAvailable) {
+			DrawText("Boost: SPACE (Ready)", 20, 75, 18, lavender);
+		}
+		else {
+			DrawText("Boost: Used", 20, 75, 18, pink);
+		}
 		slingshot.Draw(bird); level.Draw();
 		if (state == AIMING || state == FLYING || state == PAUSED) { GameObject* object = &bird; object->Draw(); }
 		CenterText("Drag and release | P: Pause | R: Reset | ESC: Quit", 410, 17, cream);
